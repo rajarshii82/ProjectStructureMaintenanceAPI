@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwk, jwt
 from jose.utils import base64url_decode
+from mangum import Mangum
 from psycopg2.extras import RealDictCursor
 from pydantic import (
     AliasChoices,
@@ -589,3 +590,6 @@ def create_document(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Database query failed: {exc}",
         ) from exc
+
+
+handler = Mangum(app)

@@ -34,6 +34,38 @@ There is also a combined app for local testing:
 uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
+## AWS SAM
+
+This project exposes a Lambda handler at `main.handler` using Mangum.
+
+Build with a Lambda-compatible dependency environment:
+
+```powershell
+sam build --use-container
+```
+
+Run locally through API Gateway emulation:
+
+```powershell
+sam local start-api `
+  --parameter-overrides `
+  PostgresUrl="postgresql://USER:PASSWORD@HOST:5432/DB_NAME" `
+  CognitoRegion="us-east-1" `
+  CognitoUserPoolId="your-user-pool-id" `
+  CognitoAppClientId="your-app-client-id"
+```
+
+Deploy:
+
+```powershell
+sam deploy --guided `
+  --parameter-overrides `
+  PostgresUrl="postgresql://USER:PASSWORD@HOST:5432/DB_NAME" `
+  CognitoRegion="us-east-1" `
+  CognitoUserPoolId="your-user-pool-id" `
+  CognitoAppClientId="your-app-client-id"
+```
+
 ## Database
 
 The API reads its Postgres connection string from `POSTGRES_URL`.
