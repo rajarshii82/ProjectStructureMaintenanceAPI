@@ -7,7 +7,7 @@ s3_prefix = "ProjectStructureMaintenanceAPI"
 region = "us-east-2"
 confirm_changeset = true
 capabilities = "CAPABILITY_IAM"
-parameter_overrides = "CognitoRegion=\"us-east-1\" CognitoUserPoolId=\"us-east-1_1Ap15IYGV\" CognitoAppClientId=\"60qvobcjf19v1aaf96a7vthal6\""
+parameter_overrides = "CognitoRegion=\"us-east-1\" CognitoUserPoolId=\"us-east-1_aGxVQx0Bj\" CognitoAppClientId=\"6uhes7qvg1njhckigephhvkm0m\""
 image_repositories = []
 
 [default.global.parameters]
